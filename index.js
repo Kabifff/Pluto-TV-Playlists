@@ -29,7 +29,7 @@ check(16);
 	}
 
 	if (port && refresh) {
-		setInterval(() => plutotv.process(config), refresh * 1000);
+		require('./lib/refresh').schedule(() => plutotv.process(config), refresh * 1000);
 		server.serve(config);
 	} else if (port) {
 		server.serve(config);
